@@ -161,7 +161,7 @@
 </table>
 <h3 id="данные-и-элементы">Данные и элементы</h3>
 <p>Форма состоит из двух слоёв: <strong>данные</strong> (что хранится) и <strong>элементы</strong> (как это видно на экране). Элемент показывает данные по своему «пути к данным».</p>
-<div class="shot-block"><figure class="shot"><img src="img/5-2/shema_1_obekt_i_elementy.png" alt="Данные формы и элементы формы" loading="lazy"><figcaption>Данные формы и элементы формы</figcaption></figure>
+<figure class="shot"><img src="img/5-2/shema_1_obekt_i_elementy.png" alt="Данные формы и элементы формы" loading="lazy"><figcaption>Данные формы и элементы формы</figcaption></figure>
 
 <table>
 <thead>
@@ -184,7 +184,7 @@
 <td><code>Элементы.Товары.ТекущиеДанные</code></td>
 </tr>
 </tbody>
-</table></div>
+</table>
 <h3 id="одна-строка-или-все-строки">Одна строка или все строки</h3>
 <figure class="shot"><img src="img/5-2/shema_2_tekushie_ili_cikl.png" alt="Строка под курсором и перебор всех строк" loading="lazy"><figcaption>Строка под курсором и перебор всех строк</figcaption></figure>
 
@@ -321,7 +321,7 @@
 <p><strong>Зачем.</strong> У <code>РасходТовара</code> не было своей формы: 1С строила её автоматически при открытии. В автоматическую форму нельзя добавить кнопку и код.</p>
 <p><strong>Что получим.</strong> Форму <code>ФормаДокумента</code> с шапкой, таблицей товаров и реквизитом <code>Объект</code>.</p>
 <p><strong>Что делаем.</strong> Навигатор → <code>РасходТовара</code> → правый клик по «Формы» → «Создать» → «Форма».</p>
-<figure class="shot"><img src="img/5-2/01_sozdat_formu.png" alt="Создание формы из навигатора" loading="lazy"><figcaption>Создание формы из навигатора</figcaption></figure><table>
+<div class="shot-block"><figure class="shot"><img src="img/5-2/01_sozdat_formu.png" alt="Создание формы из навигатора" loading="lazy"><figcaption>Создание формы из навигатора</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -342,7 +342,7 @@
 <td>«Форма» — откроется мастер</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="shot-block"><figure class="shot"><img src="img/5-2/02_forma_dokumenta.png" alt="Мастер новой формы" loading="lazy"><figcaption>Мастер новой формы</figcaption></figure><table>
 <thead>
 <tr>
@@ -639,10 +639,10 @@
 <h3 id="шаг-6-событие-при-изменении-у-колонки-товар">Шаг 6. Событие «При изменении» у колонки <code>Товар</code></h3>
 <p><strong>Зачем.</strong> Цена должна подставиться сама, как только выбран товар. Цена в регистре — значит, нужен сервер. Форма серверу не нужна: только товар и дата.</p>
 <p><strong>Что получим.</strong> Пару: клиентский обработчик события и серверную процедуру без контекста.</p>
-<div class="shot-block"><figure class="shot"><img src="img/5-2/shema_3_sobytiya.png" alt="Какие события и где выполняются" loading="lazy"><figcaption>Какие события и где выполняются</figcaption></figure>
+<figure class="shot"><img src="img/5-2/shema_3_sobytiya.png" alt="Какие события и где выполняются" loading="lazy"><figcaption>Какие события и где выполняются</figcaption></figure>
 
 <p><strong>Что делаем.</strong> Дерево элементов → <code>ТоварыТовар</code> → свойства → «События» → «При изменении» → лупа → «Создать на клиенте и процедуру на сервере без контекста».</p>
-<figure class="shot"><img src="img/5-2/14_sobytie_priizmenenii.png" alt="События элемента" loading="lazy"><figcaption>События элемента</figcaption></figure><table>
+<div class="shot-block"><figure class="shot"><img src="img/5-2/14_sobytie_priizmenenii.png" alt="События элемента" loading="lazy"><figcaption>События элемента</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -706,7 +706,7 @@
 </tr>
 </tbody>
 </table></div>
-<div class="shot-block"><figure class="shot"><img src="img/5-2/shema_6_srez_poslednih.png" alt="Какую цену вернёт регистр на дату" loading="lazy"><figcaption>Какую цену вернёт регистр на дату</figcaption></figure>
+<figure class="shot"><img src="img/5-2/shema_6_srez_poslednih.png" alt="Какую цену вернёт регистр на дату" loading="lazy"><figcaption>Какую цену вернёт регистр на дату</figcaption></figure>
 
 <p><strong>Серверная функция:</strong></p>
 <pre><code class="language-bsl">&amp;НаСервереБезКонтекста
@@ -740,7 +740,7 @@
 <td>Метод вернул структуру со всеми ресурсами — берём цену</td>
 </tr>
 </tbody>
-</table></div>
+</table>
 <p><strong>Клиентский обработчик:</strong></p>
 <pre><code class="language-bsl">&amp;НаКлиенте
 Процедура ТоварыТоварПриИзменении(Элемент)
@@ -801,7 +801,7 @@
 </tr>
 </tbody>
 </table>
-<figure class="shot"><img src="img/5-2/16_vybor_tovara.png" alt="Выбор товара в строке" loading="lazy"><figcaption>Выбор товара в строке</figcaption></figure><table>
+<div class="shot-block"><figure class="shot"><img src="img/5-2/16_vybor_tovara.png" alt="Выбор товара в строке" loading="lazy"><figcaption>Выбор товара в строке</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -814,7 +814,7 @@
 <td>Список товаров — выбор вызовет «При изменении»</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="shot-block"><figure class="shot"><img src="img/5-2/17_schetchik_pusto.png" alt="Перед выбором" loading="lazy"><figcaption>Перед выбором</figcaption></figure><table>
 <thead>
 <tr>
@@ -1026,7 +1026,7 @@
         Товары.Добавить(СтрокаТаблицы.Товар);
     КонецЦикла;
 </code></pre>
-<div class="shot-block"><figure class="shot"><img src="img/5-2/shema_5_massiv_sootvetstvie.png" alt="Массив и соответствие" loading="lazy"><figcaption>Массив и соответствие</figcaption></figure>
+<figure class="shot"><img src="img/5-2/shema_5_massiv_sootvetstvie.png" alt="Массив и соответствие" loading="lazy"><figcaption>Массив и соответствие</figcaption></figure>
 
 <p><strong>Разборы по дороге:</strong></p>
 <table>
@@ -1050,7 +1050,7 @@
 <td>Работает, но «товар у товара» путает. Переменную цикла называют по содержимому: <code>СтрокаТаблицы</code></td>
 </tr>
 </tbody>
-</table></div>
+</table>
 
 <h3 id="шаг-12-запрос-срезпоследних-и-соответствие">Шаг 12. Запрос <code>СрезПоследних</code> и соответствие</h3>
 <p><strong>Зачем.</strong> Получить цены всех товаров документа одним обращением к базе.</p>
@@ -1266,7 +1266,7 @@
 </tr>
 </tbody>
 </table>
-<figure class="shot"><img src="img/5-2/28_soobshchenie_na_stroku.png" alt="Первая версия сообщения" loading="lazy"><figcaption>Первая версия сообщения</figcaption></figure><table>
+<div class="shot-block"><figure class="shot"><img src="img/5-2/28_soobshchenie_na_stroku.png" alt="Первая версия сообщения" loading="lazy"><figcaption>Первая версия сообщения</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -1279,7 +1279,7 @@
 <td>«Товар Монитор не найден» — вводит в заблуждение, и по одному сообщению на строку</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </section>
 
 <section class="sec">

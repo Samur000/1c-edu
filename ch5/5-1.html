@@ -132,7 +132,7 @@
 <h2 id="1-что-это-зачем-где-найти">1. Что это, зачем, где найти</h2>
 <h3 id="какую-проблему-решаем">Какую проблему решаем</h3>
 <p>Вся глава 5 — про печатные формы. Печатная форма — это код формы и код на сервере, который заполняет документ для печати. Прежде чем его писать, нужно понять главное правило 1С: <strong>код формы выполняется в двух местах</strong>, и в каждом доступно своё.</p>
-<div class="shot-block"><figure class="shot"><img src="img/5-1/shema_1_klient_server.png" alt="Клиент и сервер" loading="lazy"><figcaption>Клиент и сервер</figcaption></figure>
+<figure class="shot"><img src="img/5-1/shema_1_klient_server.png" alt="Клиент и сервер" loading="lazy"><figcaption>Клиент и сервер</figcaption></figure>
 
 <p>Аналогия: клиент — официант в зале, сервер — кухня.</p>
 <ul>
@@ -189,7 +189,7 @@
 <td>только параметры и ответ</td>
 </tr>
 </tbody>
-</table></div>
+</table>
 <h3 id="как-выбрать-директиву">Как выбрать директиву</h3>
 <table>
 <thead>
@@ -324,7 +324,7 @@
 <p><strong>Зачем.</strong> Чтобы разобрать клиент и сервер, нужна форма с кнопками. Обработка — объект с формой и кодом, но без своих данных в базе. Идеальная песочница: ничего не сломаешь.</p>
 <p><strong>Что получим.</strong> Обработку <code>ПесочницаКлиентСервер</code> в разделе «Товары».</p>
 <p><strong>Что делаем.</strong> Навигатор → <code>Uchebnaya</code> → правый клик по «Обработки» → «Создать» → «Обработка».</p>
-<figure class="shot"><img src="img/5-1/01_sozdat_obrabotku.png" alt="Создание обработки" loading="lazy"><figcaption>Создание обработки</figcaption></figure><table>
+<div class="shot-block"><figure class="shot"><img src="img/5-1/01_sozdat_obrabotku.png" alt="Создание обработки" loading="lazy"><figcaption>Создание обработки</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -341,7 +341,7 @@
 <td>«Обработка»</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="shot-block"><figure class="shot"><img src="img/5-1/02_novaya_obrabotka.png" alt="Мастер новой обработки" loading="lazy"><figcaption>Мастер новой обработки</figcaption></figure><table>
 <thead>
 <tr>
@@ -485,11 +485,11 @@
 </tbody>
 </table></div>
 <p><strong>Реквизит и элемент — разные вещи.</strong> Поле на экране — элемент. Данные за ним — реквизит. Имя у них часто одинаковое.</p>
-<div class="shot-block"><figure class="shot"><img src="img/5-1/shema_6_rekvizit_i_element.png" alt="Реквизит формы и элемент формы" loading="lazy"><figcaption>Реквизит формы и элемент формы</figcaption></figure>
+<figure class="shot"><img src="img/5-1/shema_6_rekvizit_i_element.png" alt="Реквизит формы и элемент формы" loading="lazy"><figcaption>Реквизит формы и элемент формы</figcaption></figure>
 
 <p>Если реквизит есть, а на форму его не вытащили, в коде он всё равно доступен по имени: данные есть, просто поля на экране нет.</p>
 <p><strong>Приём: поля в строку.</strong> Добавить группу «Данные» и поставить ей «Группировка» — «Горизонтальная». Поля встанут рядом.</p>
-<figure class="shot"><img src="img/5-1/08_gruppa_gorizontalnaya.png" alt="Горизонтальная группа" loading="lazy"><figcaption>Горизонтальная группа</figcaption></figure><table>
+<div class="shot-block"><figure class="shot"><img src="img/5-1/08_gruppa_gorizontalnaya.png" alt="Горизонтальная группа" loading="lazy"><figcaption>Горизонтальная группа</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -608,10 +608,10 @@
 </tr>
 </tbody>
 </table></div>
-<div class="shot-block"><figure class="shot"><img src="img/5-1/shema_3_chto_sozdaet_edt.png" alt="Что создаёт EDT для каждого варианта" loading="lazy"><figcaption>Что создаёт EDT для каждого варианта</figcaption></figure>
+<figure class="shot"><img src="img/5-1/shema_3_chto_sozdaet_edt.png" alt="Что создаёт EDT для каждого варианта" loading="lazy"><figcaption>Что создаёт EDT для каждого варианта</figcaption></figure>
 
 <p>Обработчик кнопки <strong>всегда</strong> <code>&amp;НаКлиенте</code>: кнопку нажимают на компьютере пользователя. Для вариантов 2 и 3 EDT добавляет серверную процедуру и сразу вписывает её вызов в клиентский обработчик.</p>
-<figure class="shot"><img src="img/5-1/13_pyat_procedur.png" alt="Модуль после создания обработчиков" loading="lazy"><figcaption>Модуль после создания обработчиков</figcaption></figure><table>
+<div class="shot-block"><figure class="shot"><img src="img/5-1/13_pyat_procedur.png" alt="Модуль после создания обработчиков" loading="lazy"><figcaption>Модуль после создания обработчиков</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -816,7 +816,7 @@
 </tr>
 </tbody>
 </table></div>
-<div class="shot-block"><figure class="shot"><img src="img/5-1/shema_5_tihaya_oshibka.png" alt="Почему ошибки не будет, а поле останется пустым" loading="lazy"><figcaption>Почему ошибки не будет, а поле останется пустым</figcaption></figure>
+<figure class="shot"><img src="img/5-1/shema_5_tihaya_oshibka.png" alt="Почему ошибки не будет, а поле останется пустым" loading="lazy"><figcaption>Почему ошибки не будет, а поле останется пустым</figcaption></figure>
 
 <p>EDT не знает никакого реквизита <code>Результат</code> и считает, что ты создаёшь новую локальную переменную. Она живёт только внутри процедуры и пропадает после выхода. При запуске ошибки нет — поле просто пустое.</p>
 <table>
@@ -844,10 +844,10 @@
 <td>Тихая ошибка, легко пропустить</td>
 </tr>
 </tbody>
-</table></div>
+</table>
 <p><strong>Решение — параметр туда, <code>Возврат</code> обратно.</strong> Без контекста всё нужное передаём параметром, а ответ возвращаем. Пишет ответ в поле клиент: у него форма есть.</p>
 <p>EDT создал пару с пустой процедурой без параметров:</p>
-<figure class="shot"><img src="img/5-1/20_para_bez_konteksta.png" alt="Заготовка EDT" loading="lazy"><figcaption>Заготовка EDT</figcaption></figure><table>
+<div class="shot-block"><figure class="shot"><img src="img/5-1/20_para_bez_konteksta.png" alt="Заготовка EDT" loading="lazy"><figcaption>Заготовка EDT</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -864,7 +864,7 @@
 <td>Клиентский обработчик — вызывает её без параметров</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Разбор: процедура вместо функции.</strong> Добавили параметр и <code>Возврат</code>, но оставили слово <code>Процедура</code>:</p>
 <div class="shot-block"><figure class="shot"><img src="img/5-1/22_procedura_ne_vozvrashchaet.png" alt="«Процедура не может возвращать значение»" loading="lazy"><figcaption>«Процедура не может возвращать значение»</figcaption></figure><table>
 <thead>
@@ -906,7 +906,7 @@
 </tr>
 </tbody>
 </table></div>
-<div class="shot-block"><figure class="shot"><img src="img/5-1/shema_7_procedura_i_funkciya.png" alt="Процедура и функция" loading="lazy"><figcaption>Процедура и функция</figcaption></figure>
+<figure class="shot"><img src="img/5-1/shema_7_procedura_i_funkciya.png" alt="Процедура и функция" loading="lazy"><figcaption>Процедура и функция</figcaption></figure>
 
 <p>Обе красные ошибки — из-за одного слова. Исправление:</p>
 <pre><code class="language-bsl">&amp;НаСервереБезКонтекста
@@ -949,8 +949,8 @@
 <td>Клиент передаёт значение поля и пишет ответ в реквизит</td>
 </tr>
 </tbody>
-</table></div>
-<figure class="shot"><img src="img/5-1/23_funkciya_ispravleno.png" alt="Исправленный код" loading="lazy"><figcaption>Исправленный код</figcaption></figure><table>
+</table>
+<div class="shot-block"><figure class="shot"><img src="img/5-1/23_funkciya_ispravleno.png" alt="Исправленный код" loading="lazy"><figcaption>Исправленный код</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -971,7 +971,7 @@
 <td>Вызов с передачей <code>Наименование</code> и записью ответа в <code>Результат</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Проверка.</strong></p>
 <div class="shot-block"><figure class="shot"><img src="img/5-1/24_bez_konteksta_mysh.png" alt="«Мышь» найдена" loading="lazy"><figcaption>«Мышь» найдена</figcaption></figure><table>
 <thead>
@@ -1090,7 +1090,7 @@
 </tbody>
 </table></div>
 <p><strong>Главное сравнение.</strong> У двух серверных кнопок счётчик растёт одинаково. Разница не в <strong>количестве</strong> вызовов, а в <strong>объёме</strong> каждого. Счётчик этого не показывает.</p>
-<div class="shot-block"><figure class="shot"><img src="img/5-1/shema_4_obem_dannyh.png" alt="Один вызов — разный объём данных" loading="lazy"><figcaption>Один вызов — разный объём данных</figcaption></figure>
+<figure class="shot"><img src="img/5-1/shema_4_obem_dannyh.png" alt="Один вызов — разный объём данных" loading="lazy"><figcaption>Один вызов — разный объём данных</figcaption></figure>
 
 <table>
 <thead>
@@ -1121,14 +1121,14 @@
 <td>вся форма</td>
 </tr>
 </tbody>
-</table></div>
+</table>
 <p>На форме из двух полей разницы не заметить. На форме документа со 100 строками товаров <code>&amp;НаСервере</code> ради одного поиска отправит всю таблицу.</p>
 
 <h3 id="шаг-10-области-в-модуле">Шаг 10. Области в модуле</h3>
 <p><strong>Зачем.</strong> Пока процедуры разложены по кнопкам. В типовых модуль формы делят на <strong>области</strong> по назначению: вверху — что делают кнопки, внизу — как это сделано. Так устроены модули ЗГУ и БГУ, так требует стандарт.</p>
 <p><strong>Что получим.</strong> Две области, каждая сворачивается в одну строку.</p>
 <p><strong>Что делаем.</strong> Ввести <code>#Область ОбработчикиКомандФормы</code>, перенести под неё три клиентских обработчика, закрыть <code>#КонецОбласти</code>. Ниже — <code>#Область СлужебныеПроцедурыИФункции</code> с серверными процедурами.</p>
-<figure class="shot"><img src="img/5-1/29_oblast.png" alt="Область обработчиков команд" loading="lazy"><figcaption>Область обработчиков команд</figcaption></figure><table>
+<div class="shot-block"><figure class="shot"><img src="img/5-1/29_oblast.png" alt="Область обработчиков команд" loading="lazy"><figcaption>Область обработчиков команд</figcaption></figure><table>
 <thead>
 <tr>
 <th>№</th>
@@ -1145,7 +1145,7 @@
 <td><code>#КонецОбласти</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <pre><code>#Область ОбработчикиКомандФормы        ← что делают кнопки (клиент)
 #Область СлужебныеПроцедурыИФункции    ← как это сделано (сервер)
 </code></pre>
