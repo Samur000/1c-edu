@@ -60,11 +60,6 @@ button { font: inherit; color: inherit; }
 .home-tools label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 
 .stage { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0 32px; margin-top: 64px; }
-.stage-head { grid-column: 1 / -1; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 32px; margin-bottom: 8px; }
-.stage-head h2 { grid-column: 2; font-size: 28px; line-height: 1.2; margin: 0; }
-.stage-head p { margin: 0; }
-.stage-head .dates { grid-column: 1; grid-row: 1; text-align: right; font-weight: 600; padding-top: 6px; }
-.stage-head .goal { grid-column: 2; color: var(--muted); font-size: 15px; }
 .chapter { grid-column: 1 / -1; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 32px; margin-top: 34px; align-items: start; }
 .ch-num { grid-column: 1; grid-row: 1 / span 2; text-align: right; font-size: 64px; line-height: .9; font-weight: 700; letter-spacing: -.04em; }
 .chapter.all-done .ch-num { color: var(--line); }
@@ -84,11 +79,10 @@ span.t-title { color: var(--muted); }
 .badge-now { font: 700 12px/1 var(--f-ui); padding: 4px 6px; background: var(--on-mark); color: var(--mark); margin-left: 8px; vertical-align: 2px; }
 .gone { display: none !important; }
 /* Сворачивание глав и этапов на главной */
-.stage-body { grid-column: 1 / -1; }
 .fold-btn { display: inline-flex; align-items: baseline; gap: .35em; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .fold-btn:hover span { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 2px; }
 .fold-btn .chev { flex: none; width: .8em; height: .8em; align-self: center; transition: transform var(--t); }
-.chapter.folded .ch-head .chev, .stage.folded .stage-head .chev { transform: rotate(-90deg); }
+.chapter.folded .ch-head .chev { transform: rotate(-90deg); }
 
 /* ===== Конспект: каркас ===== */
 .layout { display: grid; grid-template-columns: var(--toc-w) minmax(0, 1fr); gap: 0 48px; max-width: 1280px; margin: 0 auto; padding: 0 16px; }
@@ -233,10 +227,9 @@ figure.page figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); 
   #topbar .brand span { display: none; }
   .btn { padding: 0 10px; }
   .home { padding-top: 28px; }
-  .stage, .stage-head, .chapter { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .stage, .chapter { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .stage { margin-top: 48px; }
-  .stage-head .dates, .stage-head h2, .stage-head .goal, .ch-num, .ch-head, .tasks { grid-column: 1; grid-row: auto; text-align: left; }
-  .stage-head h2 { font-size: 24px; }
+  .ch-num, .ch-head, .tasks { grid-column: 1; grid-row: auto; text-align: left; }
   .ch-num { font-size: 40px; }
   .task { grid-template-columns: 26px 40px minmax(0, 1fr); padding: 7px 0; }
   .t-side { grid-column: 3; text-align: left; }

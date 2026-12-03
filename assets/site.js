@@ -210,16 +210,9 @@
     st.appendChild(el("p", { class: "bar-legend", text: "Каждая клетка — задача плана, промежутки — границы глав." }));
 
     root.innerHTML = "";
-    P.stages.forEach(function (s, si) {
-      var stFolded = !!fold.st[si];
-      var sec = el("section", { class: "stage" + (stFolded ? " folded" : ""), "data-st": si });
-      var stBody = el("div", { class: "stage-body" + (stFolded ? " gone" : ""), id: "stage-body-" + si });
-      sec.appendChild(el("header", { class: "stage-head" }, [
-        el("h2", {}, [foldBtn(s.title, stBody.id, !stFolded, function () { foldStage(si, !sec.classList.contains("folded"), true); })]),
-        el("p", { class: "dates", text: s.dates }),
-        el("p", { class: "goal", text: s.goal })
-      ]));
-      s.chapters.forEach(function (c) {
+    // Только главы, без этапов
+    var sec = el("section", { class: "stage" });
+    chapters.forEach(function (c) {
         var n = c.tasks.filter(function (t) { return isDone(t.id); }).length;
         var chFolded = !!fold.ch[c.n];
         var art = el("article", { class: "chapter" + (n === c.tasks.length ? " all-done" : "") + (chFolded ? " folded" : ""), id: "ch" + c.n, "data-ch": c.n });
@@ -245,11 +238,9 @@
           ]));
         });
         art.appendChild(ol);
-        stBody.appendChild(art);
-      });
-      sec.appendChild(stBody);
-      root.appendChild(sec);
+        sec.appendChild(art);
     });
+    root.appendChild(sec);
     foldAllLabel();
     refreshHome(false);
     var foldAll = document.getElementById("fold-all");
@@ -258,14 +249,12 @@
       foldAll.onclick = function () {
         var fold1 = !allFolded();
         chapters.forEach(function (c) { foldChapter(c.n, fold1, true); });
-        if (!fold1) P.stages.forEach(function (s, si) { foldStage(si, false, true); });
       };
     }
-    // Переход по ссылке «Глава N» из крошек: глава и её этап раскрыты
+    // Переход по ссылке «Глава N» из крошек: глава раскрыта
     var m = /^#ch(\d+)$/.exec(location.hash);
     if (m && document.getElementById("ch" + m[1])) {
       var art0 = document.getElementById("ch" + m[1]);
-      foldStage(+art0.closest(".stage").getAttribute("data-st"), false, false);
       foldChapter(+m[1], false, false);
       art0.scrollIntoView();
     }
@@ -291,10 +280,10 @@
     }
   }
 
-  /* Свёрнутые главы и этапы: { ch: {номер: true}, st: {индекс: true} } */
+  /* Свёрнутые главы: { ch: {номер: true} } */
   var fold = (function () {
-    try { var f = JSON.parse(get("c1.fold")); if (f && f.ch && f.st) return f; } catch (e) {}
-    return { ch: {}, st: {} };
+    try { var f = JSON.parse(get("c1.fold")); if (f && f.ch) return { ch: f.ch }; } catch (e) {}
+    return { ch: {} };
   })();
   var CHEV = '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
   function foldBtn(text, controls, expanded, onclick) {
@@ -310,14 +299,6 @@
     art.querySelector(".ch-head .fold-btn").setAttribute("aria-expanded", String(!folded));
     setShown(art.querySelector(".tasks"), !folded, animate);
     if (folded) fold.ch[n] = true; else delete fold.ch[n];
-    saveFold(); foldAllLabel();
-  }
-  function foldStage(i, folded, animate) {
-    var sec = document.querySelector('#plan [data-st="' + i + '"]'); if (!sec) return;
-    sec.classList.toggle("folded", folded);
-    sec.querySelector(".stage-head .fold-btn").setAttribute("aria-expanded", String(!folded));
-    setShown(sec.querySelector(".stage-body"), !folded, animate);
-    if (folded) fold.st[i] = true; else delete fold.st[i];
     saveFold(); foldAllLabel();
   }
   function allFolded() { return chapters.every(function (c) { return fold.ch[c.n]; }); }
