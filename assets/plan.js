@@ -58,7 +58,7 @@ window.PLAN = {
           { id: "5.1", title: "Клиент и сервер", mode: "practice", page: "ch5/5-1.html" },
           { id: "5.2", title: "Реквизиты, элементы, команды формы", mode: "practice", page: "ch5/5-2.html" },
           { id: "5.3", title: "Табличный документ: макет, области, параметры", mode: "practice", page: "ch5/5-3.html" },
-          { id: "5.4", title: "Печатная форма документа", mode: "key" },
+          { id: "5.4", title: "Печатная форма документа", mode: "key", page: "ch5/5-4.html" },
           { id: "5.5", title: "Внешняя печатная форма для ЗГУ", mode: "key" },
           { id: "5.6", title: "Проверка главы", mode: "key" }
         ]},
